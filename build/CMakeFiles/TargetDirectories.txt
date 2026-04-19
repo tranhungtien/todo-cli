@@ -1,0 +1,3 @@
+C:/Users/PC/todo-cli/build/CMakeFiles/todo.dir
+C:/Users/PC/todo-cli/build/CMakeFiles/edit_cache.dir
+C:/Users/PC/todo-cli/build/CMakeFiles/rebuild_cache.dir
