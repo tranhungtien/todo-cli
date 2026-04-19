@@ -12,9 +12,13 @@ void removeTodo(std::vector<Todo>& todos, int id) {
         if (it->id == id) {
             std::cout << "Đã xóa: " << it->title << "\n";
             todos.erase(it);
+            for (int i = 0; i < todos.size(); i++) {
+                todos[i].id = i+1;
+            }
             return;
         }
     }
+    
     std::cout << "Không tìm thấy todo #" << id << "\n";
 }
 
@@ -38,4 +42,13 @@ void listTodos(const std::vector<Todo>& todos) {
         std::cout << "[" << (todo.done ? "x" : " ") << "] "
                   << todo.id << ". " << todo.title << "\n";
     }
+}
+
+void editTodos(std::vector<Todo>& todos, int id, const std::string& text) {
+    if (id < 1 || id > (int)todos.size()) {
+        std::cout << "Không có todo " << id << "\n";
+        return;
+    }
+    todos[id - 1].title = text;
+    std::cout << "Đã sửa todo #" << id << "\n";
 }
